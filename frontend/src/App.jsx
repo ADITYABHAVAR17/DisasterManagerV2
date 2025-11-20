@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "./contexts/AuthContext";
+import { ChatProvider } from "./contexts/ChatContext";
 import Navigation from "./components/Navigation";
 import ErrorBoundary from "./components/ErrorBoundary";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -11,19 +12,44 @@ import VerifiedReportsMap from "./pages/VerifiedReportsMap";
 import RealtimeMap from "./pages/RealtimeMap";
 import LoginPage from "./pages/LoginPage";
 import NotFound from "./pages/NotFound";
+import NGOPortal from "./pages/NGOPortal";
+import ChatPage from "./pages/ChatPage";
 
 import FloatingChatbot from "./components/Chatbot/FloatingChatbot";
+
 function App() {
   return (
     <ErrorBoundary>
       <AuthProvider>
-        <Router>
-          <div className="min-h-screen bg-gray-50">
-            <Navigation />
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/report" element={<ReportForm />} />
-              <Route path="/login" element={<LoginPage />} />
+        <ChatProvider>
+          <Router>
+            <div className="min-h-screen bg-gray-50">
+              <Navigation />
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/report" element={<ReportForm />} />
+                <Route path="/login" element={<LoginPage />} />
+                
+                {/* Chat Route */}
+                <Route 
+                  path="/chat" 
+                  element={
+                    <ErrorBoundary>
+                      <ChatPage />
+                    </ErrorBoundary>
+                  } 
+                />
+                
+                {/* NGO Portal Routes */}
+              <Route 
+                path="/ngo/*" 
+                element={
+                  
+                    <NGOPortal />
+
+                } 
+              />
+              
               <Route
                 path="/dashboard"
                 element={
@@ -63,6 +89,7 @@ function App() {
             <FloatingChatbot />
           </div>
         </Router>
+        </ChatProvider>
       </AuthProvider>
     </ErrorBoundary>
   );

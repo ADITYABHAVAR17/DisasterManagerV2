@@ -10,6 +10,15 @@ import resourceRoutes from "./routes/resourceRoutes.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import predictiveRoutes from "./predictive/predictiveRoutes.js";
+// NGO Routes
+import ngoAuthRoutes from "./routes/ngoAuthRoutes.js";
+import ngoRequestRoutes from "./routes/ngoRequestRoutes.js";
+import ngoVolunteerRoutes from "./routes/ngoVolunteerRoutes.js";
+import ngoAnalyticsRoutes from "./routes/ngoAnalyticsRoutes.js";
+import ngoOrganizationRoutes from "./routes/ngoOrganizationRoutes.js";
+// Chat Routes
+import chatAuthRoutes from "./routes/chatAuthRoutes.js";
+import chatRoutes from "./routes/chatRoutes.js";
 import cors from "cors";
 
 dotenv.config();
@@ -42,12 +51,30 @@ app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/predictive", predictiveRoutes);
 
+// NGO API routes
+app.use("/api/ngo/auth", ngoAuthRoutes);
+app.use("/api/ngo/requests", ngoRequestRoutes);
+app.use("/api/ngo/volunteers", ngoVolunteerRoutes);
+app.use("/api/ngo/analytics", ngoAnalyticsRoutes);
+app.use("/api/ngo/organization", ngoOrganizationRoutes);
+
+// Chat API routes
+app.use("/api/chat/auth", chatAuthRoutes);
+app.use("/api/chat/messages", chatRoutes);
+
 // create server + socket.io
 const httpServer = http.createServer(app);
 
 const io = new Server(httpServer, {
   cors: { origin: "*" }, // restrict in production
 });
+
+// Import chat socket functionality
+import { initializeChatSocket } from "./config/chatSocket.js";
+
+// Initialize chat namespaces and handlers
+const chatNamespace = io.of('/chat');
+initializeChatSocket(chatNamespace);
 
 // Simple in-memory subscription store: socketId -> { lat, lng, radiusKm }
 const subscriptions = new Map();

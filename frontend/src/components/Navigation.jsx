@@ -10,6 +10,7 @@ import {
   Shield,
   Brain,
   Camera,
+  MessageCircle,
 } from "lucide-react";
 import { useAuth } from "../contexts/AuthContext";
 import { useState } from "react";
@@ -36,6 +37,20 @@ const Navigation = () => {
       public: true,
     },
     { path: "/realtime", label: "Live Reports", icon: Radio, public: true },
+    {
+      path: "/chat",
+      label: "Real-time Chat",
+      icon: MessageCircle,
+      public: true,
+      highlight: true,
+    },
+    {
+      path: "/ngo",
+      label: "NGO Portal",
+      icon: Brain,
+      public: true,
+      highlight: false,
+    },
     {
       path: "/dashboard",
       label: "Admin Control",
